@@ -1,0 +1,6 @@
+name,email,team,timezone,is_oncall,max_concurrent,workload,skills,domains
+Asha Rao,asha.rao@example.com,Onboarding,IST,1,6,2,"APIs,Kubernetes,Python","Customer Onboarding,KYC"
+Vikram Shah,vikram.shah@example.com,KYC,IST,0,5,3,"KYC,APIs,Observability","KYC,Compliance"
+Neha Gupta,neha.gupta@example.com,Compliance,IST,1,4,1,"Reporting,SQL,Compliance",Compliance
+Rohit Mehta,rohit.mehta@example.com,Platform,IST,1,7,5,"Kubernetes,SRE,APIM,Cache",Platform
+Sara Fernandes,sara.fernandes@example.com,Security,IST,0,5,2,"Security,WAF,Bot mitigation",Security

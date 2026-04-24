@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Test Report - Incident AI POC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .coverage-section {
+            padding: 40px;
+        }
+        
+        .coverage-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .coverage-bar {
+            margin: 15px 0;
+        }
+        
+        .coverage-bar .module {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .test-results {
+            padding: 40px;
+            background: #f8f9fa;
+        }
+        
+        .test-results h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f0f0f0;
+        }
+        
+        .passed {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .status-pass {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .status-fail {
+            background: #f44336;
+            color: white;
+        }
+        
+        .details {
+            padding: 40px;
+        }
+        
+        .details h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .module-detail {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .module-detail h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .test-list {
+            list-style: none;
+        }
+        
+        .test-list li {
+            padding: 8px 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .test-list li:before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 40px;
+            text-align: center;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Unit Test Report</h1>
+            <p>Incident AI POC - Test Execution Summary</p>
+        </header>
+        
+        <div class="success-message">
+            ✅ All 56 Tests Passed Successfully! | Execution Time: 6.67s
+        </div>
+        
+        <div class="summary">
+            <div class="stat-card">
+                <div class="label">Total Tests</div>
+                <div class="number">56</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Passed</div>
+                <div class="number" style="color: #4caf50;">56</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Failed</div>
+                <div class="number" style="color: #f44336;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Success Rate</div>
+                <div class="number" style="color: #2196f3;">100%</div>
+            </div>
+        </div>
+        
+        <div class="coverage-section">
+            <h2>📊 Test Distribution by Module</h2>
+            
+            <div class="coverage-bar">
+                <div class="module">
+                    <span>Assignment Service</span>
+                    <span>14 tests</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%;">25%</div>
+                </div>
+            </div>
+            
+            <div class="coverage-bar">
+                <div class="module">
+                    <span>Policy Engine</span>
+                    <span>15 tests</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 27%;">27%</div>
+                </div>
+            </div>
+            
+            <div class="coverage-bar">
+                <div class="module">
+                    <span>Severity Classifier</span>
+                    <span>12 tests</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 21%;">21%</div>
+                </div>
+            </div>
+            
+            <div class="coverage-bar">
+                <div class="module">
+                    <span>TFIDF Embedder</span>
+                    <span>10 tests</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 18%;">18%</div>
+                </div>
+            </div>
+            
+            <div class="coverage-bar">
+                <div class="module">
+                    <span>Utilities</span>
+                    <span>5 tests</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 9%;">9%</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-results">
+            <h2>✅ Test Results by Module</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Test Cases</th>
+                        <th>Passed</th>
+                        <th>Failed</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Assignment Service</td>
+                        <td>14</td>
+                        <td class="passed">14</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td>Policy Engine</td>
+                        <td>15</td>
+                        <td class="passed">15</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td>Severity Classifier</td>
+                        <td>12</td>
+                        <td class="passed">12</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td>TFIDF Embedder</td>
+                        <td>10</td>
+                        <td class="passed">10</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td>Utilities</td>
+                        <td>5</td>
+                        <td class="passed">5</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="details">
+            <h2>🔍 Test Coverage Details</h2>
+            
+            <div class="module-detail">
+                <h3>📝 Assignment Service (14 Tests)</h3>
+                <ul class="test-list">
+                    <li>Jaccard similarity calculation (identical, no overlap, partial overlap)</li>
+                    <li>Engineer scoring with skills, domain, availability factors</li>
+                    <li>Workload penalty and P1 urgency boost logic</li>
+                    <li>Engineer ranking and sorting by score</li>
+                    <li>Top-N parameter handling</li>
+                </ul>
+            </div>
+            
+            <div class="module-detail">
+                <h3>🎯 Policy Engine (15 Tests)</h3>
+                <ul class="test-list">
+                    <li>P1 keyword detection (production outage, data loss, security breach)</li>
+                    <li>P2 keyword detection (degraded, latency, slow)</li>
+                    <li>Non-production environment markers (UAT, SIT, dev, staging)</li>
+                    <li>Case-insensitive matching validation</li>
+                    <li>Custom policy instantiation</li>
+                </ul>
+            </div>
+            
+            <div class="module-detail">
+                <h3>🏷️ Severity Classifier (12 Tests)</h3>
+                <ul class="test-list">
+                    <li>Model initialization and fitting</li>
+                    <li>Probability predictions with correct shape</li>
+                    <li>Normalized probabilities (sum to 1)</li>
+                    <li>Top label extraction and confidence scoring</li>
+                    <li>Batch and single sample predictions</li>
+                    <li>Probability range validation [0, 1]</li>
+                </ul>
+            </div>
+            
+            <div class="module-detail">
+                <h3>📊 TFIDF Embedder (10 Tests)</h3>
+                <ul class="test-list">
+                    <li>Vectorizer fitting and transformation</li>
+                    <li>Output shape and sparse matrix format</li>
+                    <li>Single and batch text transformation</li>
+                    <li>Empty text handling</li>
+                    <li>Vocabulary size limits</li>
+                    <li>Transform consistency and reproducibility</li>
+                </ul>
+            </div>
+            
+            <div class="module-detail">
+                <h3>🔧 Utilities (5 Tests)</h3>
+                <ul class="test-list">
+                    <li>Decision log file creation and append operations</li>
+                    <li>Timestamp addition to records</li>
+                    <li>Data integrity and JSON format validation</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Generated: January 23, 2026 | Test Framework: pytest 9.0.2 | Python 3.14.0</p>
+            <p>For detailed coverage report, see: htmlcov/index.html</p>
+        </footer>
+    </div>
+</body>
+</html>
